@@ -2,21 +2,21 @@
 
 module RbsActiveHash
   module ActiveHash
-    # @rbs klass: singleton(ActiveHash::Base)
-    def self.user_defined_model?: (singleton(ActiveHash::Base) klass) -> bool
+    # @rbs klass: singleton(::ActiveHash::Base)
+    def self.user_defined_model?: (singleton(::ActiveHash::Base) klass) -> bool
 
-    # @rbs klass: singleton(ActiveHash::Base) -> String
-    def self.class_to_rbs: (singleton(ActiveHash::Base) klass) -> String
+    # @rbs klass: singleton(::ActiveHash::Base) -> String
+    def self.class_to_rbs: (singleton(::ActiveHash::Base) klass) -> String
 
     class Generator
-      attr_reader klass: singleton(ActiveHash::Base)
+      attr_reader klass: singleton(::ActiveHash::Base)
 
       attr_reader klass_name: String
 
       attr_reader parser: ActiveHash::Parser::Parser
 
-      # @rbs klass: singleton(ActiveHash::Base)
-      def initialize: (singleton(ActiveHash::Base) klass) -> void
+      # @rbs klass: singleton(::ActiveHash::Base)
+      def initialize: (singleton(::ActiveHash::Base) klass) -> void
 
       def generate: () -> String
 
