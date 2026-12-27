@@ -5,22 +5,22 @@ require "active_hash"
 
 module RbsActiveHash
   module ActiveHash
-    # @rbs klass: singleton(ActiveHash::Base)
+    # @rbs klass: singleton(::ActiveHash::Base)
     def self.user_defined_model?(klass) #: bool
       klass.name !~ /^Active(Hash|File|JSON|Yaml)::/
     end
 
-    # @rbs klass: singleton(ActiveHash::Base) -> String
+    # @rbs klass: singleton(::ActiveHash::Base) -> String
     def self.class_to_rbs(klass) #: String
       Generator.new(klass).generate
     end
 
     class Generator
-      attr_reader :klass #: singleton(ActiveHash::Base)
+      attr_reader :klass #: singleton(::ActiveHash::Base)
       attr_reader :klass_name #: String
       attr_reader :parser #: ActiveHash::Parser::Parser
 
-      # @rbs klass: singleton(ActiveHash::Base)
+      # @rbs klass: singleton(::ActiveHash::Base)
       def initialize(klass) #: void
         @klass = klass
         @klass_name = klass.name || ""
